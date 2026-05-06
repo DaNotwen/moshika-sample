@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moshi AI — Voice Conversation</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <!-- Background particles -->
+  <div id="bg-particles"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-wrap">
+        <div class="logo-orb" id="logo-orb"></div>
+        <span class="logo-text">MOSHI</span>
+      </div>
+      <div class="status-badge" id="status-badge">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Initializing…</span>
+      </div>
+    </header>
+
+    <!-- Loading screen -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-animation">
+        <div class="loading-ring ring-1"></div>
+        <div class="loading-ring ring-2"></div>
+        <div class="loading-ring ring-3"></div>
+        <div class="loading-core">
+          <svg class="loading-icon" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+      <div class="loading-text" id="loading-text">Loading Moshi AI Model</div>
+      <div class="loading-sub" id="loading-sub">Fetching weights from HuggingFace…</div>
+      <div class="loading-progress">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+    </div>
+
+    <!-- Main conversation area -->
+    <div id="main-area" class="main-area hidden">
+
+      <!-- Moshi visualizer -->
+      <div class="visualizer-section">
+        <div class="viz-label">
+          <div class="viz-indicator moshi-indicator" id="moshi-indicator"></div>
+          <span>MOSHI</span>
+        </div>
+        <div class="visualizer-wrap">
+          <canvas id="moshi-canvas" class="viz-canvas"></canvas>
+          <div class="viz-glow moshi-glow"></div>
+        </div>
+      </div>
+
+      <!-- Central button -->
+      <div class="center-controls">
+        <div class="orb-container" id="orb-container">
+          <div class="orb-halo halo-1"></div>
+          <div class="orb-halo halo-2"></div>
+          <div class="orb-halo halo-3"></div>
+          <button class="orb-btn" id="talk-btn" aria-label="Start conversation">
+            <svg class="mic-icon" id="mic-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="currentColor"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="8" y1="23" x2="16" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <p class="orb-hint" id="orb-hint">Click to start talking</p>
+      </div>
+
+      <!-- User visualizer -->
+      <div class="visualizer-section">
+        <div class="viz-label">
+          <div class="viz-indicator user-indicator" id="user-indicator"></div>
+          <span>YOU</span>
+        </div>
+        <div class="visualizer-wrap">
+          <canvas id="user-canvas" class="viz-canvas"></canvas>
+          <div class="viz-glow user-glow"></div>
+        </div>
+      </div>
+    </div><!-- /#main-area -->
+
+    <!-- Conversation transcript -->
+    <div id="transcript" class="transcript hidden">
+      <div class="transcript-inner" id="transcript-inner"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>Moshi — Real-time Full-Duplex Speech AI by <a href="https://kyutai.org" target="_blank">Kyutai</a></span>
+    </footer>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
